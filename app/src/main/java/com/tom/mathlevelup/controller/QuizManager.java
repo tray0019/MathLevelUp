@@ -25,6 +25,13 @@ public class QuizManager {
         currentQuestion = new Question(x+" + "+y+" = ?", x+y);
     }
 
+    public void level02(){
+        currentLevel = 2;
+        x = random.nextInt(10)+1;
+        y = random.nextInt(10)+1;
+        currentQuestion = new Question(x+" - "+y+" = ?", x-y);
+    }
+
     public Question getCurrentQuestion(){
         return currentQuestion;
     }
@@ -33,12 +40,19 @@ public class QuizManager {
         return userAnswer == currentQuestion.getCorrectAnswer();
     }
 
+    public int getCurrentLevel(){
+        return currentLevel;
+    }
+
     public String getExplanation(){
 
         //String[] parts = currentQuestion.getText().split(" ");
         switch(currentLevel){
             case 1:
                 return x +" plus "+y+" means adding "+x+ " and "+y+" together. The total is "+(x+y)+".";
+
+            case 2:
+                return x +" minus "+y+" means subtracting "+x+ " and "+y+" together. The total is "+(x-y)+".";
 
             default:
                 return "More Explanation coming soon";

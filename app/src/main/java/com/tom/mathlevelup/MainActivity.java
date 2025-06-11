@@ -16,12 +16,13 @@ import com.tom.mathlevelup.controller.QuizManager;
 
 public class MainActivity extends AppCompatActivity{
 
-    private TextView questionText, feedbackText;
+    private TextView questionText, feedbackText, title;
     private EditText answerInput;
     private Button submitBtn;
     private Button nextLevelBtn;
     private Button explainBtn;
     private Button backBtn;
+
 
     private QuizManager quizManager;
     @Override
@@ -36,9 +37,25 @@ public class MainActivity extends AppCompatActivity{
         nextLevelBtn = findViewById(R.id.nextLevelBtn);
         explainBtn = findViewById(R.id.explainBtn);
         backBtn = findViewById(R.id.backBtn);
+        title = findViewById(R.id.levelTitle);
 
         quizManager = new QuizManager();
-        quizManager.level01();
+        int level = getIntent().getIntExtra("LEVEL",1);
+        if(level == 1){
+            quizManager.level01();
+        } else if (level == 2) {
+            quizManager.level02();
+        } else if (level == 3) {
+            //quizManager.level03();
+        } else {
+            Toast.makeText(this, "Invalid level. Default to Level 1.",Toast.LENGTH_SHORT).show();
+            quizManager.level01();
+        }
+
+        /**
+         * Level title. Must update.
+         */
+        title.setText("Level "+level+(level == 1 ? "- Addition": level == 2 ? "- Subtraction": "" ));
         questionText.setText(quizManager.getCurrentQuestion().getText());
 
         backBtn.setOnClickListener(v ->{
@@ -56,7 +73,12 @@ public class MainActivity extends AppCompatActivity{
 
         submitBtn.setOnClickListener(v -> checkAnswer());
         nextLevelBtn.setOnClickListener(v->{
-            Toast.makeText(this,"Next level not ready yet!",Toast.LENGTH_SHORT).show();
+            int nextLevel = level + 1;
+            Intent intent = new Intent(MainActivity.this, MainActivity.class);
+            intent.putExtra("LEVEL",nextLevel);
+            startActivity(intent);
+            finish();
+            //Toast.makeText(this,"Next level not ready yet!",Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -87,8 +109,10 @@ public class MainActivity extends AppCompatActivity{
            nextLevelBtn.setVisibility(View.VISIBLE);
            explainBtn.setVisibility(View.GONE);
 
-           //Optional: reset hint
-           //answerInput.setHint("Your answer");
+           int currentLevel = quizManager.getCurrentLevel();
+           getSharedPreferences("MathLevelUpPrefs", MODE_PRIVATE)
+                   .edit().putInt("LAST_LEVEL",currentLevel)
+                   .apply();
 
         }else {
             showTryAgainState();

@@ -1,0 +1,68 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:id="@+id/questionText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="16dp"
+        android:text="Levels"
+        android:textSize="50sp"
+        android:textColor="#FFFFFF"/>
+
+    <GridLayout
+        android:id="@+id/gridLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:columnCount="3"
+        android:alignmentMode="alignMargins"
+        android:rowCount="3"
+        android:gravity="center"
+        >
+
+        <Button
+            android:id="@+id/level1Btn"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:text="Level 1"
+            android:layout_margin="8dp"
+            />
+
+        <Button
+            android:id="@+id/level2Btn"
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:layout_height="100dp"
+            android:text="Level 2"
+            android:layout_margin="8dp"/>
+
+        <Button
+            android:id="@+id/level3Btn"
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:layout_height="100dp"
+            android:text="Level 3"
+            android:layout_margin="8dp"/>
+
+
+    </GridLayout>
+
+    <Button
+        android:id="@+id/bckButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        android:layout_marginTop="16dp" />
+
+</LinearLayout>
+
+

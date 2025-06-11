@@ -24,7 +24,10 @@ public class HomeActivity extends AppCompatActivity {
         Button settingsBtn = findViewById(R.id.settingsBtn);
 
         playBtn.setOnClickListener(v ->{
+            int savedLevel = getSharedPreferences("MathLevelUpPrefs", MODE_PRIVATE)
+                    .getInt("LAST_LEVEL",1);
             Intent intent = new Intent(HomeActivity.this,MainActivity.class);
+            intent.putExtra("LEVEL",savedLevel);
             startActivity(intent);
         });
 
@@ -32,7 +35,8 @@ public class HomeActivity extends AppCompatActivity {
          * Come back to this later
          */
         levelsBtn.setOnClickListener(v ->{
-
+            Intent intent = new Intent(HomeActivity.this,LevelsActivity.class);
+            startActivity(intent);
         });
 
         /**

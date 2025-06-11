@@ -22,7 +22,7 @@
             android:textColor="#FFFFFF" />
     </LinearLayout>
 
-    <!-- 🏷️ Level Title Positioned Below Header -->
+    <!-- 🏷Level 1 - Additional -->
     <TextView
         android:id="@+id/levelTitle"
         android:layout_width="match_parent"
@@ -33,6 +33,7 @@
         android:textStyle="bold"
         android:textAlignment="center"
         android:textColor="#FFFFFF" />
+
 
     <!-- 🔽 Quiz Content Centered -->
     <LinearLayout

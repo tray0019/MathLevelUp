@@ -21,6 +21,7 @@ public class MainActivity extends AppCompatActivity{
     private Button submitBtn;
     private Button nextLevelBtn;
     private Button explainBtn;
+    private Button backBtn;
 
     private QuizManager quizManager;
     @Override
@@ -34,10 +35,17 @@ public class MainActivity extends AppCompatActivity{
         submitBtn = findViewById(R.id.submitBtn);
         nextLevelBtn = findViewById(R.id.nextLevelBtn);
         explainBtn = findViewById(R.id.explainBtn);
+        backBtn = findViewById(R.id.backBtn);
 
         quizManager = new QuizManager();
         quizManager.level01();
         questionText.setText(quizManager.getCurrentQuestion().getText());
+
+        backBtn.setOnClickListener(v ->{
+            Intent intent = new Intent(MainActivity.this,HomeActivity.class);
+            startActivity(intent);
+            finish();
+        });
 
         explainBtn.setOnClickListener(v->{
             Intent intent = new Intent(MainActivity.this, ExplanationActivity.class);

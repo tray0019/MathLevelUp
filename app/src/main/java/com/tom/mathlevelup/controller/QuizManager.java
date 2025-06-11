@@ -20,7 +20,7 @@ public class QuizManager {
     public void level01(){
         x = random.nextInt(10)+1;
         y = random.nextInt(10)+1;
-        currentQuestion = new Question(x+" + "+y+"= ?", x+y);
+        currentQuestion = new Question(x+" + "+y+" = ?", x+y);
     }
 
     public Question getCurrentQuestion(){

@@ -50,6 +50,7 @@ public class MainActivity extends AppCompatActivity{
         explainBtn.setOnClickListener(v->{
             Intent intent = new Intent(MainActivity.this, ExplanationActivity.class);
             intent.putExtra("EXPLANATION", quizManager.getExplanation());
+            intent.putExtra("QUESTION", quizManager.getCurrentQuestion().getText());
             startActivity(intent);
         });
 

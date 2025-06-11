@@ -10,26 +10,33 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.tom.mathlevelup.controller.QuizManager;
+
 public class ExplanationActivity extends AppCompatActivity {
+
+
+    private TextView questionText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_explanation);
 
         TextView explanationText = findViewById(R.id.explanationText);
         Button bckButton = findViewById(R.id.bckButton);
+        questionText = findViewById(R.id.questionText);
+
+        String explanation = getIntent().getStringExtra("EXPLANATION");
+        String question = getIntent().getStringExtra("QUESTION");
+
+        questionText.setText(question);
+        explanationText.setText(explanation);
 
         bckButton.setOnClickListener(v ->
         {
             finish();
         });
 
-
-        //Get explanation from intent
-        String explanation = getIntent().getStringExtra("EXPLANATION");
-        explanationText.setText(explanation);
 
     }
 }

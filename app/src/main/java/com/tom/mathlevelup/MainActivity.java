@@ -111,7 +111,10 @@ public class MainActivity extends AppCompatActivity{
 
            int currentLevel = quizManager.getCurrentLevel();
            getSharedPreferences("MathLevelUpPrefs", MODE_PRIVATE)
-                   .edit().putInt("LAST_LEVEL",currentLevel)
+                   .edit()
+                   .putInt("LAST_LEVEL",Math.max(currentLevel+1,
+                                   getSharedPreferences("MathLevelUpPrefs",MODE_PRIVATE)
+                                           .getInt("LAST_LEVEL",1)))
                    .apply();
 
         }else {

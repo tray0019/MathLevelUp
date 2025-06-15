@@ -16,9 +16,42 @@ public class LevelsActivity extends AppCompatActivity {
         Button level2Btn = findViewById(R.id.level2Btn);
         Button level3Btn = findViewById(R.id.level3Btn);
 
+        Button bckButton = findViewById(R.id.bckButton);
+
+        int unlockedLevel = getSharedPreferences("MathLevelUpPrefs", MODE_PRIVATE)
+                .getInt("LAST_LEVEL", 1);
+
+        bckButton.setOnClickListener(v ->
+        {
+            finish();
+        });
+
+        //Always show level 1
         level1Btn.setOnClickListener(v -> openLevel(1));
-        level2Btn.setOnClickListener(v -> openLevel(2));
-        level3Btn.setOnClickListener(v -> openLevel(3));
+
+        //Condition to show level 2
+        if (unlockedLevel >= 2){
+            level2Btn.setOnClickListener(v -> openLevel(2));
+            level2Btn.setAlpha(1f);
+            level2Btn.setText("Level 2");
+            level2Btn.setEnabled(true);
+        }else{
+            level2Btn.setAlpha(0.5f);
+            level2Btn.setText("Locked \uD83D\uDD12");
+            level2Btn.setEnabled(false);
+        }
+        //Condition to show level 2
+        if (unlockedLevel >= 3){
+            level3Btn.setOnClickListener(v -> openLevel(3));
+            level3Btn.setAlpha(1f);
+            level3Btn.setText("Level 3");
+            level3Btn.setEnabled(true);
+        }else{
+            level3Btn.setAlpha(1f);
+            level3Btn.setText("Locked \uD83D\uDD12");
+            level3Btn.setEnabled(false);
+        }
+
     }
 
     private void openLevel(int level){

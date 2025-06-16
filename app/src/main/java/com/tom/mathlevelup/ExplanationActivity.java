@@ -1,6 +1,7 @@
 package com.tom.mathlevelup;
 
 import android.os.Bundle;
+import android.text.Html;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -30,7 +31,10 @@ public class ExplanationActivity extends AppCompatActivity {
         String question = getIntent().getStringExtra("QUESTION");
 
         questionText.setText(question);
-        explanationText.setText(explanation);
+        explanationText.setText(Html.fromHtml(explanation, Html.FROM_HTML_MODE_LEGACY));
+
+
+        //explanationText.setText(explanation);
 
         bckButton.setOnClickListener(v ->
         {

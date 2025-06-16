@@ -46,8 +46,11 @@ public class MainActivity extends AppCompatActivity{
         } else if (level == 2) {
             quizManager.level02();
         } else if (level == 3) {
-            //quizManager.level03();
-        } else {
+            quizManager.level03();
+        } else if (level == 4) {
+            quizManager.level04();
+        }
+        else {
             Toast.makeText(this, "Invalid level. Default to Level 1.",Toast.LENGTH_SHORT).show();
             quizManager.level01();
         }
@@ -55,7 +58,8 @@ public class MainActivity extends AppCompatActivity{
         /**
          * Level title. Must update.
          */
-        title.setText("Level "+level+(level == 1 ? "- Addition": level == 2 ? "- Subtraction": "" ));
+        title.setText("Level "+level+(level == 1 ? "- Addition": level == 2 ? "- Subtraction":
+                level == 3 ? "- Multiplication": level == 4 ? "- Division": "" ));
         questionText.setText(quizManager.getCurrentQuestion().getText());
 
         backBtn.setOnClickListener(v ->{
@@ -88,9 +92,10 @@ public class MainActivity extends AppCompatActivity{
      */
     private void showTryAgainState(){
 
-        feedbackText.setText("Opps!"+quizManager.getExplanation());
+        //feedbackText.setText("Opps!"+quizManager.getExplanation());
+        feedbackText.setText("Opps! Watch an Ad video for explanation");
         answerInput.setText(""); //Clear the answer
-        answerInput.setHint("Try again"); //Change the hint
+        answerInput.setHint("New Question"); //Change the hint
         explainBtn.setVisibility(View.VISIBLE); //Show explanation option
 
     }
@@ -105,7 +110,7 @@ public class MainActivity extends AppCompatActivity{
         int userAnswer = Integer.parseInt(userInput);
         if (quizManager.checkAnswer(userAnswer)){
            feedbackText.setText("Correct✅ \uD83C\uDF89! Press Next to continue.");
-           submitBtn.setText("Try Again");
+           submitBtn.setText("\uD83C\uDFB2 Try Another");
            submitBtn.setEnabled(true);
            nextLevelBtn.setVisibility(View.VISIBLE);
            explainBtn.setVisibility(View.GONE);
@@ -124,6 +129,10 @@ public class MainActivity extends AppCompatActivity{
                    quizManager.level01();
                } else if (currentLevel == 2) {
                    quizManager.level02();
+               } else if (currentLevel == 3) {
+                   quizManager.level03();
+               } else if (currentLevel == 4) {
+                   quizManager.level04();
                }
 
                questionText.setText(quizManager.getCurrentQuestion().getText());

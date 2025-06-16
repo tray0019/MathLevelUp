@@ -25,6 +25,9 @@ public class QuizManager {
         currentQuestion = new Question(x+" + "+y+" = ?", x+y);
     }
 
+    /**
+     * Subtraction - Grade 1
+     */
     public void level02(){
         currentLevel = 2;
         x = random.nextInt(10)+1;
@@ -37,6 +40,33 @@ public class QuizManager {
         }
         currentQuestion = new Question(x+" - "+y+" = ?", x-y);
     }
+
+    /**
+     * Multiplication
+     */
+    public void level03(){
+        currentLevel = 3;
+        x = random.nextInt(10)+1;
+        y = random.nextInt(10)+1;
+
+        currentQuestion = new Question(x+" x "+y+" = ?", x*y);
+    }
+
+    /**
+     * Division
+     */
+    public void level04(){
+        currentLevel = 4;
+        x = random.nextInt(10)+1;
+        y = random.nextInt(9)+1;
+
+        int result = x*y;
+
+        currentQuestion = new Question(+result+" ÷ "+x+" = ?", y);
+    }
+
+
+
 
     public Question getCurrentQuestion(){
         return currentQuestion;
@@ -53,16 +83,7 @@ public class QuizManager {
     public String getExplanation(){
 
         //String[] parts = currentQuestion.getText().split(" ");
-        switch(currentLevel){
-            case 1:
-                return x +" plus "+y+" means adding "+x+ " and "+y+" together. The total is "+(x+y)+".";
-
-            case 2:
-                return x +" minus "+y+" means subtracting "+x+ " and "+y+" together. The total is "+(x-y)+".";
-
-            default:
-                return "More Explanation coming soon";
-        }
+        return ExplanationBuilder.getExplanation(currentLevel,x,y);
 
     }
 

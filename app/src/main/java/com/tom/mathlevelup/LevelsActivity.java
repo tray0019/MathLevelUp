@@ -15,6 +15,7 @@ public class LevelsActivity extends AppCompatActivity {
         Button level1Btn = findViewById(R.id.level1Btn);
         Button level2Btn = findViewById(R.id.level2Btn);
         Button level3Btn = findViewById(R.id.level3Btn);
+        Button level4Btn = findViewById(R.id.level4Btn);
 
         Button bckButton = findViewById(R.id.bckButton);
 
@@ -40,7 +41,7 @@ public class LevelsActivity extends AppCompatActivity {
             level2Btn.setText("Locked \uD83D\uDD12");
             level2Btn.setEnabled(false);
         }
-        //Condition to show level 2
+        //Condition to show level 3
         if (unlockedLevel >= 3){
             level3Btn.setOnClickListener(v -> openLevel(3));
             level3Btn.setAlpha(1f);
@@ -50,6 +51,17 @@ public class LevelsActivity extends AppCompatActivity {
             level3Btn.setAlpha(1f);
             level3Btn.setText("Locked \uD83D\uDD12");
             level3Btn.setEnabled(false);
+        }
+        //Condition to show level 4
+        if (unlockedLevel >= 4){
+            level4Btn.setOnClickListener(v -> openLevel(4));
+            level4Btn.setAlpha(1f);
+            level4Btn.setText("Level 4");
+            level4Btn.setEnabled(true);
+        }else{
+            level4Btn.setAlpha(1f);
+            level4Btn.setText("Locked \uD83D\uDD12");
+            level4Btn.setEnabled(false);
         }
 
     }

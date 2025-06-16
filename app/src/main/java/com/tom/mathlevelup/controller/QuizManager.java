@@ -29,6 +29,12 @@ public class QuizManager {
         currentLevel = 2;
         x = random.nextInt(10)+1;
         y = random.nextInt(10)+1;
+
+        if(y>x){
+            int temp = x;
+            x = y;
+            y = temp;
+        }
         currentQuestion = new Question(x+" - "+y+" = ?", x-y);
     }
 

@@ -104,8 +104,9 @@ public class MainActivity extends AppCompatActivity{
 
         int userAnswer = Integer.parseInt(userInput);
         if (quizManager.checkAnswer(userAnswer)){
-           feedbackText.setText("Correct! Press Next to continue.");
-           submitBtn.setEnabled(false);
+           feedbackText.setText("Correct✅ \uD83C\uDF89! Press Next to continue.");
+           submitBtn.setText("Try Again");
+           submitBtn.setEnabled(true);
            nextLevelBtn.setVisibility(View.VISIBLE);
            explainBtn.setVisibility(View.GONE);
 
@@ -116,6 +117,22 @@ public class MainActivity extends AppCompatActivity{
                                    getSharedPreferences("MathLevelUpPrefs",MODE_PRIVATE)
                                            .getInt("LAST_LEVEL",1)))
                    .apply();
+
+           //Change submit to try again
+           submitBtn.setOnClickListener(v -> {
+               if(currentLevel == 1){
+                   quizManager.level01();
+               } else if (currentLevel == 2) {
+                   quizManager.level02();
+               }
+
+               questionText.setText(quizManager.getCurrentQuestion().getText());
+               feedbackText.setText("");
+               answerInput.setText("");
+               answerInput.setHint("Your answer");
+               submitBtn.setText("Submit");
+               submitBtn.setOnClickListener(v2 -> checkAnswer());
+           });
 
         }else {
             showTryAgainState();

@@ -1,16 +1,21 @@
-<FrameLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- 🔙 Purple Header with Back button -->
+    <!-- 🔙 Header -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/headerLayout"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="#6200EE"
-        android:padding="16dp"
         android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:padding="16dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <Button
             android:id="@+id/backBtn"
@@ -19,36 +24,52 @@
             android:background="@android:color/transparent"
             android:text="Back"
             android:textSize="20sp"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"/>
     </LinearLayout>
 
-    <!-- 🏷Level 1 - Additional -->
+    <!-- 🏷 Title -->
     <TextView
         android:id="@+id/levelTitle"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="125dp"
         android:text="Level 1 - Addition"
         android:textSize="35sp"
         android:textStyle="bold"
         android:textAlignment="center"
-        android:textColor="#FFFFFF" />
+        android:textColor="#FFFFFF"
+        app:layout_constraintTop_toBottomOf="@+id/headerLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
 
+    <!-- 🔽 Guideline to position quiz content higher -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/topGuide"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.3" /> <!-- adjust 0.3 to move up/down -->
 
-    <!-- 🔽 Quiz Content Centered -->
+    <!-- 🔽 Quiz Content -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:id="@+id/quizContent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="24dp"
-        android:gravity="center">
+        app:layout_constraintTop_toBottomOf="@id/topGuide"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
             android:id="@+id/questionText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="2 + 2 = ?"
-            android:textSize="24sp" />
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"
+            android:layout_gravity="center"/>
 
         <EditText
             android:id="@+id/answerInput"
@@ -63,22 +84,28 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Submit" />
+            android:text="Submit"
+            android:layout_gravity="center"
+            android:background="@drawable/rounded_button"/>
 
         <Button
             android:id="@+id/nextLevelBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Next Level"
-            android:visibility="gone" />
+            android:visibility="gone"
+            android:layout_gravity="center"
+            android:background="@drawable/rounded_button"/>
 
         <Button
             android:id="@+id/explainBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Show Explanation"
-            android:visibility="gone" />
+            android:text="Show Explanation❓"
+            android:visibility="gone"
+            android:layout_gravity="center"
+            android:background="@drawable/rounded_button"/>
 
         <TextView
             android:id="@+id/feedbackText"
@@ -88,4 +115,4 @@
             android:text=""
             android:textSize="18sp" />
     </LinearLayout>
-</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

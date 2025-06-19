@@ -7,7 +7,7 @@ import java.util.Random;
 public class QuizManager {
     private Question currentQuestion;
     private Random random;
-    private int x; int y;
+    private int x; int y; int result;
     private int currentLevel;
 
     public QuizManager(){
@@ -18,7 +18,7 @@ public class QuizManager {
     /**
      * Addition Question - Grade 1
      */
-    public void level01(){
+    public void level01A(){
         currentLevel = 1;
         x = random.nextInt(10)+1;
         y = random.nextInt(10)+1;
@@ -28,7 +28,7 @@ public class QuizManager {
     /**
      * Subtraction - Grade 1
      */
-    public void level02(){
+    public void level01B(){
         currentLevel = 2;
         x = random.nextInt(10)+1;
         y = random.nextInt(10)+1;
@@ -44,7 +44,7 @@ public class QuizManager {
     /**
      * Multiplication
      */
-    public void level03(){
+    public void level01C(){
         currentLevel = 3;
         x = random.nextInt(10)+1;
         y = random.nextInt(10)+1;
@@ -55,14 +55,40 @@ public class QuizManager {
     /**
      * Division
      */
-    public void level04(){
+    public void level01D(){
         currentLevel = 4;
         x = random.nextInt(10)+1;
         y = random.nextInt(9)+1;
 
-        int result = x*y;
+        result = x*y;
 
         currentQuestion = new Question(+result+" ÷ "+x+" = ?", y);
+    }
+
+    /**
+     * Number Bond
+     */
+    /*****
+     * CONTINUE HERE
+     */
+    public void level01E(){
+        currentLevel = 5;
+        int whole = random.nextInt(16)+5;
+        x = random.nextInt(whole + 1);
+        y = whole - x;
+
+
+        currentQuestion = new Question("Fill in the missing part:\n"+x+" + ? = " + whole ,y);
+
+    }
+
+    public void level01F(){
+        currentLevel = 6;
+        int whole = random.nextInt(16)+5;
+        x = random.nextInt(whole + 1);
+        y = whole - x;
+
+        currentQuestion = new Question("What is the missing number?\n" + whole + " - ? =" + x,y);
     }
 
 
@@ -83,7 +109,7 @@ public class QuizManager {
     public String getExplanation(){
 
         //String[] parts = currentQuestion.getText().split(" ");
-        return ExplanationBuilder.getExplanation(currentLevel,x,y);
+        return ExplanationBuilder.getExplanation(currentLevel,x,y,result);
 
     }
 

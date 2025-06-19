@@ -4,6 +4,87 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/topGuide"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:fillViewport="true">
+
+        <!-- 🔽 Quiz Content -->
+        <LinearLayout
+            android:id="@+id/quizContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:layout_marginHorizontal="32dp"
+            android:maxWidth="600dp"
+            app:layout_constraintTop_toBottomOf="@id/topGuide"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/questionText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2 + 2 = ?"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp"
+                android:layout_gravity="center"/>
+
+            <EditText
+                android:id="@+id/answerInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="Your answer"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/submitBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Submit"
+                android:layout_gravity="center"
+                android:background="@drawable/rounded_button"/>
+
+            <Button
+                android:id="@+id/nextLevelBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Next Level"
+                android:visibility="gone"
+                android:layout_gravity="center"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/rounded_button"/>
+
+            <Button
+                android:id="@+id/explainBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Show Explanation❓"
+                android:visibility="gone"
+                android:layout_gravity="center"
+                android:background="@drawable/rounded_button"/>
+
+            <TextView
+                android:id="@+id/feedbackText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text=""
+                android:textSize="18sp" />
+        </LinearLayout>
+
+
+    </ScrollView>
+
     <!-- 🔙 Header -->
     <LinearLayout
         android:id="@+id/headerLayout"
@@ -25,6 +106,9 @@
             android:text="Back"
             android:textSize="20sp"
             android:textColor="#FFFFFF"/>
+
+
+
     </LinearLayout>
 
     <!-- 🏷 Title -->
@@ -50,72 +134,5 @@
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.3" /> <!-- adjust 0.3 to move up/down -->
 
-    <!-- 🔽 Quiz Content -->
-    <LinearLayout
-        android:id="@+id/quizContent"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp"
-        android:layout_marginHorizontal="32dp"
-        android:maxWidth="600dp"
-        app:layout_constraintTop_toBottomOf="@id/topGuide"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView
-            android:id="@+id/questionText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="2 + 2 = ?"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp"
-            android:layout_gravity="center"/>
-
-        <EditText
-            android:id="@+id/answerInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="Your answer"
-            android:inputType="number" />
-
-        <Button
-            android:id="@+id/submitBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Submit"
-            android:layout_gravity="center"
-            android:background="@drawable/rounded_button"/>
-
-        <Button
-            android:id="@+id/nextLevelBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Next Level"
-            android:visibility="gone"
-            android:layout_gravity="center"
-            android:layout_marginTop="4dp"
-            android:background="@drawable/rounded_button"/>
-
-        <Button
-            android:id="@+id/explainBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Show Explanation❓"
-            android:visibility="gone"
-            android:layout_gravity="center"
-            android:background="@drawable/rounded_button"/>
-
-        <TextView
-            android:id="@+id/feedbackText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text=""
-            android:textSize="18sp" />
-    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

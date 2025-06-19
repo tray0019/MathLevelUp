@@ -24,4 +24,16 @@ public class MathHelper {
 
     }
 
+    public static String getLevelTitle(int level) {
+        switch (level) {
+            case 1: return "Level 1A - Addition";
+            case 2: return "Level 1B - Subtraction";
+            case 3: return "Level 1C - Multiplication";
+            case 4: return "Level 1D - Division";
+            case 5: return "Level 1E - Number Bond";
+            default: return "Level ?";
+        }
+    }
+
+
 }

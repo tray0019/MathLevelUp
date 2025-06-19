@@ -11,6 +11,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 
+import com.tom.mathlevelup.controller.MathHelper;
 import com.tom.mathlevelup.controller.QuizManager;
 
 
@@ -42,25 +43,29 @@ public class MainActivity extends AppCompatActivity{
         quizManager = new QuizManager();
         int level = getIntent().getIntExtra("LEVEL",1);
         if(level == 1){
-            quizManager.level01();
+            quizManager.level01A();
         } else if (level == 2) {
-            quizManager.level02();
+            quizManager.level01B();
         } else if (level == 3) {
-            quizManager.level03();
+            quizManager.level01C();
         } else if (level == 4) {
-            quizManager.level04();
-        }
-        else {
+            quizManager.level01D();
+        } else if (level == 5) {
+            quizManager.level01E();
+        } else if (level == 6) {
+            quizManager.level01F();
+        } else {
             Toast.makeText(this, "Invalid level. Default to Level 1.",Toast.LENGTH_SHORT).show();
-            quizManager.level01();
+            quizManager.level01A();
         }
 
         /**
          * Level title. Must update.
          */
-        title.setText("Level "+level+(level == 1 ? "- Addition": level == 2 ? "- Subtraction":
-                level == 3 ? "- Multiplication": level == 4 ? "- Division": "" ));
+        title.setText(MathHelper.getLevelTitle(level));
         questionText.setText(quizManager.getCurrentQuestion().getText());
+
+
 
         backBtn.setOnClickListener(v ->{
             Intent intent = new Intent(MainActivity.this,HomeActivity.class);
@@ -126,13 +131,17 @@ public class MainActivity extends AppCompatActivity{
            //Change submit to try again
            submitBtn.setOnClickListener(v -> {
                if(currentLevel == 1){
-                   quizManager.level01();
+                   quizManager.level01A();
                } else if (currentLevel == 2) {
-                   quizManager.level02();
+                   quizManager.level01B();
                } else if (currentLevel == 3) {
-                   quizManager.level03();
+                   quizManager.level01C();
                } else if (currentLevel == 4) {
-                   quizManager.level04();
+                   quizManager.level01D();
+               } else if (currentLevel == 5) {
+                   quizManager.level01E();
+               } else if (currentLevel == 6) {
+                   quizManager.level01F();
                }
 
                questionText.setText(quizManager.getCurrentQuestion().getText());
@@ -146,6 +155,8 @@ public class MainActivity extends AppCompatActivity{
         }else {
             showTryAgainState();
         }
+
+
 
 
     }

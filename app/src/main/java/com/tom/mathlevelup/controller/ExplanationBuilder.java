@@ -82,8 +82,6 @@ public class ExplanationBuilder {
                     + "- Boost your mental math skills<br><br>"
                     + "Great job working with number bonds! 🔍";
 
-
-
         switch (level) {
                 case 1:
                     return level1A;

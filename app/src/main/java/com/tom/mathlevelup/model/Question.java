@@ -9,7 +9,6 @@ public class Question {
         this.setCorrectAnswer(correctAnswer);
     }
 
-
     public String getText() {
         return text;
     }

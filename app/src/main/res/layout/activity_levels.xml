@@ -16,7 +16,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            android:text="Levels"
+            android:text="LEVELS"
             android:textSize="50sp"
             android:textColor="#FFFFFF"/>
 
@@ -69,12 +69,29 @@
                 android:text="Level 1D"
                 android:layout_margin="8dp"/>
 
+            <Button
+                android:id="@+id/level1EBtn"
+                android:layout_columnWeight="1"
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:text="Level 1E"
+                android:layout_margin="8dp"/>
+
+            <Button
+                android:id="@+id/level1FBtn"
+                android:layout_columnWeight="1"
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:text="Level 1F"
+                android:layout_margin="8dp"/>
+
         </GridLayout>
 
+        <!-- 🔤 Grade 3 Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Grade 2"
+            android:text="Grade 3"
             android:textSize="24sp"
             android:textColor="#FFEB3B"
             android:layout_marginTop="8dp"
@@ -103,7 +120,6 @@
                 android:layout_height="100dp"
                 android:text="Level 6"
                 android:layout_margin="8dp"/>
-
 
         </GridLayout>
 

@@ -30,10 +30,10 @@ public class MathHelper {
             case 2: return "Level 1B - Subtraction";
             case 3: return "Level 1C - Multiplication";
             case 4: return "Level 1D - Division";
-            case 5: return "Level 1E - Number Bond";
-            default: return "Level ?";
+            case 5: return "Level 1E - Number Bond - Addition";
+            case 6: return "Level 1F - Number Bond - Subtraction";
+            default: return "Level ? - add more level";
         }
     }
-
 
 }

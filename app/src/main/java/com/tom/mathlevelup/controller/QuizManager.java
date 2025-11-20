@@ -1,6 +1,5 @@
 package com.tom.mathlevelup.controller;
 
-
 import com.tom.mathlevelup.model.Question;
 import java.util.Random;
 
@@ -13,7 +12,6 @@ public class QuizManager {
     public QuizManager(){
         random = new Random();
     }
-
 
     /**
      * Addition Question - Grade 1
@@ -77,7 +75,6 @@ public class QuizManager {
         x = random.nextInt(whole + 1);
         y = whole - x;
 
-
         currentQuestion = new Question("Fill in the missing part:\n"+x+" + ? = " + whole ,y);
 
     }
@@ -88,11 +85,16 @@ public class QuizManager {
         x = random.nextInt(whole + 1);
         y = whole - x;
 
-        currentQuestion = new Question("What is the missing number?\n" + whole + " - ? =" + x,y);
+        currentQuestion = new Question("What is the missing number?\n" + whole + " - ? = " + x,y);
     }
 
+    public void level02(){
+        currentLevel = 7;
+        int denominator = random.nextInt(5)+2;
+        int numerator = random.nextInt(denominator);
 
-
+        currentQuestion = new Question("What fraction is shown: "+numerator+" / "+denominator+" ?",numerator/denominator);
+    }
 
     public Question getCurrentQuestion(){
         return currentQuestion;

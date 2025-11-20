@@ -33,7 +33,6 @@ public class ExplanationActivity extends AppCompatActivity {
         questionText.setText(question);
         explanationText.setText(Html.fromHtml(explanation, Html.FROM_HTML_MODE_LEGACY));
 
-
         //explanationText.setText(explanation);
 
         bckButton.setOnClickListener(v ->

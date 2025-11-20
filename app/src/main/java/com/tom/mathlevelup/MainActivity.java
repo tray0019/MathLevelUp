@@ -15,6 +15,7 @@ import com.tom.mathlevelup.controller.MathHelper;
 import com.tom.mathlevelup.controller.QuizManager;
 
 
+
 public class MainActivity extends AppCompatActivity{
 
     private TextView questionText, feedbackText, title;
@@ -54,7 +55,11 @@ public class MainActivity extends AppCompatActivity{
             quizManager.level01E();
         } else if (level == 6) {
             quizManager.level01F();
-        } else {
+        } else if (level == 7) {
+            quizManager.level02();
+        }
+
+        else {
             Toast.makeText(this, "Invalid level. Default to Level 1.",Toast.LENGTH_SHORT).show();
             quizManager.level01A();
         }
@@ -142,6 +147,8 @@ public class MainActivity extends AppCompatActivity{
                    quizManager.level01E();
                } else if (currentLevel == 6) {
                    quizManager.level01F();
+               } else if (currentLevel == 7) {
+                   quizManager.level02();
                }
 
                questionText.setText(quizManager.getCurrentQuestion().getText());

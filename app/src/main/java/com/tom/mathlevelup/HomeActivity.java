@@ -43,8 +43,9 @@ public class HomeActivity extends AppCompatActivity {
          * Come back later
          */
         settingsBtn.setOnClickListener(v ->{
-            Intent intent = new Intent(HomeActivity.this,SettingsActivity.class);
+            Intent intent = new Intent(HomeActivity.this, SettingsActivity.class);
             startActivity(intent);
+
         });
 
     }
